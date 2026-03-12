@@ -28,3 +28,4 @@ pip install -r requirements.txt
 - `src/train_regression.py`: train and save regression model
 - `src/train_classification.py`: train and save classification model
 - `src/compare_extra_feature.py`: compare metrics after adding one feature
+
