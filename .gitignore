@@ -1,3 +1,4 @@
+.venv/
 venv/
 
 *.parquet
@@ -9,4 +10,5 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
-models/
+models/*.pkl
+.dvc-storage/

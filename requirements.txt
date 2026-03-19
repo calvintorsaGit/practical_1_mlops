@@ -5,3 +5,5 @@ matplotlib
 seaborn
 numpy
 jupyter
+dvc
+dvc-gdrive
