@@ -1,5 +1,5 @@
 outs:
-- md5: bd05d119d75a23a7377b75b6986f66ce
+- md5: 282956b5c0e476e55668f75fbbaa32b3
   size: 602
   hash: md5
   path: regression_model.pkl

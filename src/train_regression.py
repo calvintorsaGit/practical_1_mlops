@@ -1,3 +1,4 @@
+import argparse
 import os
 import pickle
 
@@ -15,8 +16,25 @@ FEATURES = ["trip_distance", "passenger_count", "fare_amount"]
 TARGET = "total_amount"
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train regression model.")
+    parser.add_argument(
+        "--data-path",
+        default=DATA_PATH,
+        help="Path to parquet dataset used for training.",
+    )
+    parser.add_argument(
+        "--model-path",
+        default=MODEL_PATH,
+        help="Path where trained model will be saved.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    df = pd.read_parquet(DATA_PATH)
+    args = parse_args()
+
+    df = pd.read_parquet(args.data_path)
 
     cols_needed = FEATURES + [TARGET]
     data = df[cols_needed].dropna().copy()
@@ -43,10 +61,10 @@ def main() -> None:
     print(f"R2:   {r2:.4f}")
 
     os.makedirs("models", exist_ok=True)
-    with open(MODEL_PATH, "wb") as f:
+    with open(args.model_path, "wb") as f:
         pickle.dump(model, f)
 
-    print(f"Model saved: {MODEL_PATH}")
+    print(f"Model saved: {args.model_path}")
 
 
 if __name__ == "__main__":
